@@ -17,9 +17,20 @@ int main()
 {
 	int n=2;
 	SV a[2];
-	nhapDSSV(a,n);
-	xuatDSSV(a,n);	
-
+	FILE *fp;
+	fp = fopen("dssv.out","wb");
+	//doc file
+	if(fp != NULL){
+		printf("Ghi file thanh cong");
+		//ghi file
+	fread(a, sizeof(SV),n, fp);
+	//dong file
+	fclose(fp);
+	
+	}	
+    else{
+    	printf("khong mo duoc file");
+    }
 	return 0;
 	
 }
